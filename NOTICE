@@ -1,0 +1,67 @@
+RoomTwin
+========
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It is based on LiteReality-Agent
+  https://github.com/LiteReality/LiteReality-Agent   commit 28ffe1f
+  Authors named in its pyproject.toml: Zhening Huang, LiteReality contributors
+  Licensed under the Apache License, Version 2.0.
+  Paper: Zhening Huang, Yueyan Li, Johnathan Chiu, Xiaoyang Lyu, Matt Zhou, Yuxin Yao, Joan Lasenby, Shangzhe Wu,
+  "LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction", 2026, arXiv:2610.01863.
+The upstream repository has no NOTICE file of its own. The upstream git history is not part of this repository.
+
+Statement of changes (Apache License 2.0, section 4(b))
+-------------------------------------------------------
+Only the part of LiteReality-Agent that RoomTwin needs is included; the rest was left out.
+The files below come from LiteReality-Agent and were modified for RoomTwin. Each one says so in a comment line at its top.
+
+  pyproject.toml
+  .gitignore
+  src/litereality_agent/agent/providers/base.py
+  src/litereality_agent/agent/providers/codex.py
+  src/litereality_agent/models/runtime_env.py
+  src/litereality_agent/models/trellis/inference.py
+  src/litereality_agent/models/trellis/service.py
+  src/litereality_agent/pipeline/realism_authoring/author/__init__.py
+  src/litereality_agent/pipeline/runner.py
+  src/litereality_agent/pipeline/scene_init/ingest/crop/crop_objects.py
+  src/litereality_agent/pipeline/scene_init/ingest/merge_boxes.py
+  src/litereality_agent/pipeline/scene_init/ingest/preprocessing/vendor/litereality/object_image_extraction.py
+  src/litereality_agent/pipeline/scene_init/ingest/preprocessing/vendor/litereality/scene_preprocessing.py
+  src/litereality_agent/pipeline/scene_init/ingest/references/image_gen.py
+  src/litereality_agent/pipeline/scene_init/ingest/references/object_references.py
+  src/litereality_agent/pipeline/scene_init/layout/adapter.py
+  src/litereality_agent/pipeline/scene_init/layout/adjust.py
+  src/litereality_agent/pipeline/scene_init/layout/converge.py
+  src/litereality_agent/pipeline/scene_init/layout/graph.py
+  src/litereality_agent/pipeline/scene_init/layout/repair.py
+  src/litereality_agent/pipeline/scene_init/layout/stage.py
+  src/litereality_agent/pipeline/scene_init/layout/validation.py
+  src/litereality_agent/pipeline/scene_init/reconstruct/__init__.py
+  src/litereality_agent/pipeline/scene_init/seed.py
+  src/litereality_agent/pipeline/simulate/__init__.py
+  src/litereality_agent/pipeline/stages.py
+  src/litereality_agent/pipeline/support.py
+  src/litereality_agent/room_ops/compile/pack_assets.py
+  src/litereality_agent/room_ops/export/mujoco_scene.py
+  src/litereality_agent/settings.py
+  src/litereality_agent/telemetry.py
+
+Other files under src/litereality_agent/ that exist in LiteReality-Agent are unchanged. The directories video/, stage1/, harness/,
+tools/, tests/ and docs/, and the remaining files under src/litereality_agent/ (among them twin/, supervise/ and
+pipeline/scene_init/ingest/seed_edit/) were added for RoomTwin. Some of these new files contain code copied from
+LiteReality-Agent: seed_edit/support.py (from scene_init/layout/graph.py, adjust.py, adapter.py and shell.py),
+room_qc/physics.py (_object_span) and supervise/review.py (select_frames). stage1/audit_masks/run_masks.py calls
+MaskClustering and repeats the order of the calls in its driver script.
+
+The files under src/litereality_agent/pipeline/scene_init/ingest/preprocessing/vendor/litereality/ were ported by the
+LiteReality-Agent authors from their earlier LiteReality code.
+
+Other third-party material
+--------------------------
+stage1/rgbd_scene/t3chain/cutr_1014b/common.py and model.py contain short pieces adapted from Apple's ml-cubifyanything
+(https://github.com/apple/ml-cubifyanything, Copyright (C) Apple Inc., Apple software licence): the list of up directions and
+the box corner formula.
+
+Tools and model weights that RoomTwin calls but does not include are listed in THIRD_PARTY.md.

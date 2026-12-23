@@ -1,0 +1,77 @@
+# Modified from LiteReality-Agent (Apache-2.0) for RoomTwin.
+[project]
+name = "roomtwin"
+version = "0.1.0"
+description = "Phone video of a room to a MuJoCo digital twin. Built on LiteReality-Agent (Apache-2.0)."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { file = "LICENSE" }
+# Upstream authors of LiteReality-Agent, whose code src/litereality_agent is based on; RoomTwin adds to and changes it.
+authors = [{ name = "Zhening Huang" }, { name = "LiteReality contributors" }, { name = "RoomTwin contributors" }]
+keywords = ["3d-scene", "reconstruction", "digital-twin", "mujoco", "agentic", "blender"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+# Dependency list for reference: RoomTwin runs from the checkout and does not need to be installed. docs/INSTALL.md has the
+# environments (the MuJoCo one uses Python 3.13).
+# The main pipeline environment (ROOMTWIN_PY): scan, stage 1, evidence pack, reference images.
+dependencies = [
+    "numpy",
+    "scipy",
+    "pillow",
+    "opencv-python",
+    "open3d",
+    "trimesh>=4.0",
+    "networkx",
+    "matplotlib",
+    "tqdm",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.10.0",
+    "rich>=13.7.0",
+    # reference images of generated meshes (OPENAI_API_KEY; only used when meshes are on)
+    "openai>=1.40.0",
+]
+
+[project.optional-dependencies]
+# The MuJoCo environment (ROOMTWIN_MUJOCO_PY): harness loop, simulation, walkthrough. Pinned: the exported look (colour
+# encoding of materials, room_ops/export/mujoco_scene.py LOOK_RGBA_ENCODE) was measured on MuJoCo 4.0.1.
+sim = [
+    "mujoco==4.0.1",
+    "coacd",
+    "tetgen",
+    "fast-simplification",
+    "scikit-image",
+    "rtree",
+]
+
+[project.urls]
+Upstream = "https://github.com/LiteReality/LiteReality-Agent"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/litereality_agent"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.venv", "/runs", "/weights", "/config.env", "/.env"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["runs", "weights", "src/litereality_agent/pipeline/scene_init/ingest/preprocessing/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/litereality_agent/models/trellis/inference.py" = ["I001"]

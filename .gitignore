@@ -1,0 +1,43 @@
+# Modified from LiteReality-Agent (Apache-2.0) for RoomTwin.
+# local configuration and secrets
+/config.env
+.env
+.env.*
+!.env.example
+/keys/
+
+# runs, work folders and downloaded material
+/runs
+/work*/
+/output
+/data
+/scans
+/weights
+/TRELLIS.2
+/third_party
+/backends
+
+# python
+/.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+/.python-version
+
+# large generated files
+*.pcd
+*.npy
+*.npz
+*.mp4
+*.ply
+*.pth
+*.pt
+
+# editor / system files
+.DS_Store
+__MACOSX
+*.bak
+**/.claude/settings.local.json
+**/.claude/projects/
+node_modules/

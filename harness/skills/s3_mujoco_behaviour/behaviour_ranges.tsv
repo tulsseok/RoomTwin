@@ -1,0 +1,67 @@
+# behaviour_ranges.tsv - reference ranges of the S3 behaviour probes. Readers: probe.check() (code flag) and
+# the agent request of behaviour_loop() (context). keywords: matched on "<object label>/<part name>" lower case, a '+' joins
+# words that must all appear; the longest match wins.  standard = the test whose principle the probe copies (the probe is
+# NOT the standard test; deviations in probe.py doc).  value_source: where the range comes from. "recalled" = the
+# figure is from the cited document as remembered by the author, NOT re-read when the table was
+# written -> treat as unverified until the document is checked.  "estimate" = no cited figure, author's estimate.
+# F25_N / F50_N = force on the 203 mm (323 cm^2) indentor at 25 % / 50 % of the rest thickness (IFD-like).
+category	keywords	probe	quantity	low	high	unit	standard	value_source	note
+mattress	mattress	press	F25_N	89	178	N	ASTM D3574 Test B1 (IFD 25 %)	recalled: Polyurethane Foam Association, Joint Industry Foam Standards and Guidelines - bedding foams IFD25 about 20-40 lbf	whole mattress on a flat support; medium firmness band
+mattress	mattress	press	recovery_s	0.2	3.0	s	ASTM D3574 Test M (recovery time, viscoelastic foam)	estimate	conventional foam springs back under 1 s, viscoelastic layers take seconds; never instant (< 0.2 s looks like rubber)
+mattress	mattress	press	overshoot_frac	0	0.1	-	-	estimate	foam recovery is overdamped: the surface does not rise above rest
+mattress	mattress	press	oscillations	0	0	count	-	estimate	no wobble after release
+mattress	mattress	press	residual_m	0	0.01	m	ASTM D3574 Test D (compression set)	estimate	a dent that stays > 1 cm after 2 s = collapsed grid, not foam
+mattress	mattress	press	inverted_tets	0	0	count	-	code sanity	inverted tetrahedra = the soft grid folded through itself
+mattress	mattress	drop	rebound_ratio	0	0.6	-	ASTM D3574 Test H (ball rebound)	recalled: conventional flexible PU foam about 30-50 %, HR foam >= 60 %, viscoelastic < 10 %	disc instead of ball (probe.py doc)
+pillow	pillow	press	F25_N	15	60	N	ASTM D3574 Test B1 (IFD 25 %)	estimate	soft pillow (fibre or soft foam): a hand sinks easily but it carries a head
+pillow	pillow	press	recovery_s	0.5	10	s	ASTM D3574 Test M	estimate	fibre / memory pillows refill slowly
+pillow	pillow	press	overshoot_frac	0	0.1	-	-	estimate
+pillow	pillow	press	oscillations	0	0	count	-	estimate
+pillow	pillow	press	residual_m	0	0.015	m	ASTM D3574 Test D	estimate
+pillow	pillow	press	inverted_tets	0	0	count	-	code sanity
+pillow	pillow	drop	rebound_ratio	0	0.3	-	ASTM D3574 Test H	estimate
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	F25_N	133	222	N	ASTM D3574 Test B1 (IFD 25 %)	recalled: Polyurethane Foam Association guideline - seat cushions IFD25 about 30-50 lbf
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	recovery_s	0.3	2.0	s	ASTM D3574 Test M	estimate	foam core wrapped in fibre: visible slow refill, not a snap
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	overshoot_frac	0	0.1	-	-	estimate
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	oscillations	0	0	count	-	estimate
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	residual_m	0	0.01	m	ASTM D3574 Test D	estimate
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	inverted_tets	0	0	count	-	code sanity
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	drop	rebound_ratio	0	0.6	-	ASTM D3574 Test H	recalled: conventional flexible PU foam about 30-50 %, HR >= 60 %
+back_cushion	back_cushion,back+cushion,backrest	press	F25_N	67	133	N	ASTM D3574 Test B1 (IFD 25 %)	recalled: Polyurethane Foam Association guideline - back cushions softer than seats, IFD25 about 15-30 lbf
+back_cushion	back_cushion,back+cushion,backrest	press	recovery_s	0.3	2.0	s	ASTM D3574 Test M	estimate
+back_cushion	back_cushion,back+cushion,backrest	press	overshoot_frac	0	0.1	-	-	estimate
+back_cushion	back_cushion,back+cushion,backrest	press	oscillations	0	0	count	-	estimate
+back_cushion	back_cushion,back+cushion,backrest	press	residual_m	0	0.01	m	ASTM D3574 Test D	estimate
+back_cushion	back_cushion,back+cushion,backrest	press	inverted_tets	0	0	count	-	code sanity
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	F25_N	133	222	N	ASTM D3574 Test B1 (IFD 25 %)	recalled: Polyurethane Foam Association guideline - seat cushions IFD25 about 30-50 lbf	chair / stool seats
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	recovery_s	0.3	2.0	s	ASTM D3574 Test M	estimate
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	overshoot_frac	0	0.1	-	-	estimate
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	oscillations	0	0	count	-	estimate
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	residual_m	0	0.01	m	ASTM D3574 Test D	estimate
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	press	inverted_tets	0	0	count	-	code sanity
+seat_cushion	seat,cushion,upholster,stool,ottoman,pouf,chair	drop	rebound_ratio	0	0.6	-	ASTM D3574 Test H	recalled: conventional flexible PU foam about 30-50 %
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	bend	bending_length_cm	2.0	6.0	cm	ASTM D1388 (cantilever bending length, Peirce)	estimate	quilted / thick bedding is stiffer than shirting
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	bend	areal_density_kg_m2	0.2	2.0	kg/m2	ASTM D3776 (mass per unit area)	estimate	fleece throw ~0.25, wool blanket ~0.5-0.8, filled duvet ~1-2
+tablecloth	tablecloth,table+cloth,table_linen	bend	bending_length_cm	1.5	3.5	cm	ASTM D1388	estimate	woven cotton / linen table linen
+tablecloth	tablecloth,table+cloth,table_linen	bend	areal_density_kg_m2	0.12	0.35	kg/m2	ASTM D3776	estimate	table linen about 150-300 g/m2
+rug	rug,carpet,mat	bend	bending_length_cm	5	20	cm	ASTM D1388	estimate	pile rugs are stiff, heavy sheets
+rug	rug,carpet,mat	bend	areal_density_kg_m2	0.8	4.0	kg/m2	ASTM D3776	estimate
+hinged_door	door,lid,flap	pull	open_frac	0.5	1.05	-	ADA 2010 Standards 309.4 (operable parts <= 5 lbf = 22.2 N)	recalled: ADA 309.4 5 lbf; the 50 % in 1 s line is the coder's	a 22 N pull at the outer edge opens it at least half way within 1 s
+hinged_door	door,lid,flap	pull	after_release_change_frac	-0.05	0.05	-	-	estimate	an unsprung door stays where it was left (a sprung door: the builder states the spring)
+drawer	drawer,tray	pull	open_frac	0.5	1.05	-	ADA 2010 Standards 309.4	recalled: ADA 309.4 5 lbf; the 50 % in 1 s line is the coder's
+drawer	drawer,tray	pull	after_release_change_frac	-0.05	0.05	-	-	estimate	a drawer stays where it was left
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	drape	reach_frac	0	0.3	-	-	estimate: bending length 2-6 cm << 40 cm overhang -> the hanging half falls nearly vertical	1 = stays flat like a plate
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	slide	max_edge_stretch	0	0.05	-	ASTM D5034 (grab tensile, principle)	estimate: woven / knitted bedding extends a few % at 20 N on a wide sheet	rubber sheet = large stretch
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	slide	wrinkle_frac	0.02	0.6	-	-	estimate	a corner pull folds a cloth; 0 = moves as a stiff sheet
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	slide	friction_mu	0.3	0.6	-	-	recalled: textile on wood / fabric about 0.3-0.6	MuJoCo uses the larger of the two geoms unless priority
+tablecloth	tablecloth,table+cloth,table_linen	drape	reach_frac	0	0.3	-	-	estimate: bending length 1.5-3.5 cm << 40 cm overhang	
+tablecloth	tablecloth,table+cloth,table_linen	slide	max_edge_stretch	0	0.05	-	ASTM D5034 (principle)	estimate	
+tablecloth	tablecloth,table+cloth,table_linen	slide	wrinkle_frac	0.02	0.6	-	-	estimate	
+tablecloth	tablecloth,table+cloth,table_linen	slide	friction_mu	0.3	0.6	-	-	recalled: textile on wood about 0.3-0.6	
+rug	rug,carpet,mat	slide	max_edge_stretch	0	0.03	-	ASTM D5034 (principle)	estimate	
+chair_floor	chair,stool,armchair	friction	friction_mu	0.2	0.5	-	-	recalled: wood on wood 0.25-0.5, felt glides lower (Engineering ToolBox friction table)	free chairs / stools on a hard floor
+chair_floor	chair,stool,armchair	friction	tips_before_sliding	0	0	count	-	estimate	pushed at its centre of mass a chair slides before it tips
+blanket	blanket,quilt,duvet,comforter,bedspread,throw	drape	spacing_m	0.05	0.10	m	-	estimate: a visible fold 15-30 cm wide needs >= 3 grid vertices across it	the sheet's effective grid spacing sqrt(area / vertices)
+tablecloth	tablecloth,table+cloth,table_linen	drape	spacing_m	0.05	0.10	m	-	estimate: as blanket	
+mattress	mattress	press	spacing_m	0.08	0.14	m	-	estimate: the 203 mm indentor must cover about 2 grid vertices per side to make a local dent (measured: mattress 0.12 m full grid dents 6.7 cm at 25 %, 0.23 m grid loses the pad between vertices)	effective spacing (box volume / vertices)^(1/3)
+sofa_cushion	sofa,couch,sofa+seat,sofa+cushion,couch+seat	press	spacing_m	0.08	0.14	m	-	estimate: as mattress	

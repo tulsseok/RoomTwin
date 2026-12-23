@@ -1,0 +1,15 @@
+# S14 mesh asset (P2) - generated mesh for an object with no fitting library part
+Purpose: sofa, stool, television, mirror, armchair ... have no code part; they get a mesh made from the object's photo crops by the pipeline's own object generation (wrapped, not rewritten), placed with ONE uniform scale.
+Wraps (src/litereality_agent):
+- evidence sheet: pipeline/scene_init/ingest/references/object_references.py make_weighted_input_sheet; prompt build_prompt
+- clean reference image: ingest/references/image_gen.py generate_reference (gpt-image-2, OpenAI image API = paid, key OPENAI_API_KEY) + normalize_reference
+- image -> GLB: models/trellis/service.py LocalTrellisService.reconstruct_many -> models/trellis/inference.py (TRELLIS.2, local GPU; model load ~6 min + ~90 s per asset, RSS ~30 GiB)
+- frame check + smear rule: pipeline/scene_init/reconstruct/canon.py smear, decide (SMEAR_T, the +90 deg turn), scene_mesh
+Input: state.objects[] row (pose, size), 2-5 photo frames chosen by the builder agent, S1 evidence of the object (which box ends were seen).
+Output: <room>/source/meshes/<id>.obj (object frame, metres, z up, centred on the box, bottom on the box bottom), <room>/source/meshes/<id>_col/ (S4 collider set), evidence/mesh/<id>/{crops, reference, <id>.glb, fit.json}; state (role builder): objects[].source_mesh, collider, parts {"part": "mesh", ...}, joints [].
+Readers: source_mesh / collider -> build_mjcf (S2 api, mesh objects), build_blend; parts -> P3 kinds, P5 end states, report; fit.json -> the P1 re-measure rule (orchestrate/measure_ops.py recheck_measure / mesh_aspect), report.
+Functions (api.py, harness python): crops(obj, cams, rot, scan, frames, out_dir), reliable_axis(measure_doc, size), fit(glb, size, axis, flip_deg, out_obj), colliders(obj_path, out_dir, object_id), builder_patch(object_id, fit_info, collider_patch). worker.py (pipeline python; src/ and the TRELLIS.2 clone on PYTHONPATH): ops reference | trellis, one JSON request file each.
+Placement rule: the mesh keeps its own aspect ratio. ONE scale = measured box / mesh extent on the most reliable measured axis (an axis whose ends S1 saw; among those the longest). Never a per-axis stretch (it smears props and hides a wrong box). The quarter turn of the asset frame is canon.decide's. When the box and the mesh disagree by more than the smear limit (canon.SMEAR_T) even after the turn, NOTHING is built: fit() returns ok = False and the runner files a box re-measure request (recheck_measure / mesh_aspect) to P1.
+Rules: no earlier GLB is reused: every mesh is generated in this run; one TRELLIS process at a time in its own memory scope, GPU from the settings file. HARNESS_MESH_MOCK (a fixture GLB, 0 calls) is for rehearsals only.
+Limits: the crops are box crops of the photo (neighbours and occluders are in them; the reference prompt removes them); the reference image has no seed (differs per run); front / back of the mesh is the builder's flip (0 | 180) after it has seen the render; one rigid body (S5 split not called); texture is not carried into the MJCF (one fitted colour by S11).
+Pass check: none yet -> everything it makes is marked estimated.

@@ -1,0 +1,847 @@
+{
+ "_source": "Class names transcribed from the published LVIS v1.0 (Gupta et al. 2019, 1203 cats) and Objects365 (Shao et al. 2019, 365 cats) category lists (LVIS spelling, underscores -> spaces, parenthetical qualifiers dropped; e.g. glass_(drink_container) -> 'drinking glass'). No local copy of either file — transcription is from the published lists, not machine-extracted (unverified against the files).",
+ "_rule": "Include a class iff ALL hold: (a) common indoor object; (b) rests on a horizontal surface (table/desk/shelf/counter/floor); (c) movable by one hand, max extent <= 0.6 m; (d) rigid/solid (mesh-able); (e) NOT furniture, large appliance, architectural/wall-mounted, textile/clothing, food/drink contents, person/animal, vehicle, outdoor; (f) NOT already in reconcile_detect.VOCABS (lamps/picture frame/TV).",
+ "_size_note": "size_m = representative upright extents [x, y, z] of a typical retail item (not measured from scan data); used only as a prior when no detection size is available.",
+ "phrases": {
+  "laptop computer": {
+   "canon": "prop:laptop",
+   "size_m": [
+    0.33,
+    0.23,
+    0.02
+   ]
+  },
+  "computer keyboard": {
+   "canon": "prop:keyboard",
+   "size_m": [
+    0.44,
+    0.14,
+    0.03
+   ]
+  },
+  "computer mouse": {
+   "canon": "prop:mouse",
+   "size_m": [
+    0.06,
+    0.11,
+    0.04
+   ]
+  },
+  "cellular telephone": {
+   "canon": "prop:phone",
+   "size_m": [
+    0.07,
+    0.15,
+    0.01
+   ]
+  },
+  "tablet computer": {
+   "canon": "prop:tablet",
+   "size_m": [
+    0.25,
+    0.17,
+    0.01
+   ]
+  },
+  "remote control": {
+   "canon": "prop:remote",
+   "size_m": [
+    0.05,
+    0.17,
+    0.02
+   ]
+  },
+  "pen": {
+   "canon": "prop:pen",
+   "size_m": [
+    0.01,
+    0.14,
+    0.01
+   ]
+  },
+  "scissors": {
+   "canon": "prop:scissors",
+   "size_m": [
+    0.08,
+    0.2,
+    0.01
+   ]
+  },
+  "stapler": {
+   "canon": "prop:stapler",
+   "size_m": [
+    0.06,
+    0.15,
+    0.05
+   ]
+  },
+  "tape": {
+   "canon": "prop:tape",
+   "size_m": [
+    0.08,
+    0.08,
+    0.03
+   ]
+  },
+  "notebook": {
+   "canon": "prop:notebook",
+   "size_m": [
+    0.21,
+    0.3,
+    0.02
+   ]
+  },
+  "book": {
+   "canon": "prop:book",
+   "size_m": [
+    0.15,
+    0.22,
+    0.03
+   ]
+  },
+  "binder": {
+   "canon": "prop:binder",
+   "size_m": [
+    0.28,
+    0.32,
+    0.05
+   ]
+  },
+  "clipboard": {
+   "canon": "prop:clipboard",
+   "size_m": [
+    0.23,
+    0.32,
+    0.01
+   ]
+  },
+  "calculator": {
+   "canon": "prop:calculator",
+   "size_m": [
+    0.08,
+    0.15,
+    0.02
+   ]
+  },
+  "headset": {
+   "canon": "prop:headphones",
+   "size_m": [
+    0.18,
+    0.08,
+    0.2
+   ]
+  },
+  "speaker": {
+   "canon": "prop:speaker",
+   "size_m": [
+    0.15,
+    0.15,
+    0.25
+   ]
+  },
+  "camera": {
+   "canon": "prop:camera",
+   "size_m": [
+    0.13,
+    0.08,
+    0.1
+   ]
+  },
+  "printer": {
+   "canon": "prop:printer",
+   "size_m": [
+    0.45,
+    0.38,
+    0.22
+   ],
+   "kind": "appliance"
+  },
+  "router": {
+   "canon": "prop:router",
+   "size_m": [
+    0.2,
+    0.15,
+    0.04
+   ]
+  },
+  "pencil box": {
+   "canon": "prop:pencil_case",
+   "size_m": [
+    0.2,
+    0.08,
+    0.06
+   ]
+  },
+  "microphone": {
+   "canon": "prop:microphone",
+   "size_m": [
+    0.05,
+    0.05,
+    0.2
+   ]
+  },
+  "projector": {
+   "canon": "prop:projector",
+   "size_m": [
+    0.3,
+    0.22,
+    0.1
+   ]
+  },
+  "cup": {
+   "canon": "prop:cup",
+   "size_m": [
+    0.08,
+    0.08,
+    0.1
+   ]
+  },
+  "mug": {
+   "canon": "prop:cup",
+   "size_m": [
+    0.09,
+    0.09,
+    0.1
+   ]
+  },
+  "drinking glass": {
+   "canon": "prop:glass",
+   "size_m": [
+    0.07,
+    0.07,
+    0.12
+   ]
+  },
+  "wineglass": {
+   "canon": "prop:glass",
+   "size_m": [
+    0.08,
+    0.08,
+    0.2
+   ]
+  },
+  "bottle": {
+   "canon": "prop:bottle",
+   "size_m": [
+    0.07,
+    0.07,
+    0.25
+   ]
+  },
+  "water bottle": {
+   "canon": "prop:bottle",
+   "size_m": [
+    0.07,
+    0.07,
+    0.25
+   ]
+  },
+  "thermos bottle": {
+   "canon": "prop:bottle",
+   "size_m": [
+    0.08,
+    0.08,
+    0.28
+   ]
+  },
+  "bowl": {
+   "canon": "prop:bowl",
+   "size_m": [
+    0.18,
+    0.18,
+    0.08
+   ]
+  },
+  "plate": {
+   "canon": "prop:plate",
+   "size_m": [
+    0.25,
+    0.25,
+    0.02
+   ]
+  },
+  "tray": {
+   "canon": "prop:tray",
+   "size_m": [
+    0.4,
+    0.3,
+    0.03
+   ]
+  },
+  "kettle": {
+   "canon": "prop:kettle",
+   "size_m": [
+    0.2,
+    0.16,
+    0.22
+   ]
+  },
+  "teapot": {
+   "canon": "prop:kettle",
+   "size_m": [
+    0.2,
+    0.14,
+    0.15
+   ]
+  },
+  "coffee maker": {
+   "canon": "prop:coffee_maker",
+   "size_m": [
+    0.25,
+    0.3,
+    0.35
+   ],
+   "kind": "appliance"
+  },
+  "toaster": {
+   "canon": "prop:toaster",
+   "size_m": [
+    0.28,
+    0.18,
+    0.19
+   ]
+  },
+  "blender": {
+   "canon": "prop:blender",
+   "size_m": [
+    0.18,
+    0.18,
+    0.4
+   ]
+  },
+  "microwave oven": {
+   "canon": "prop:microwave",
+   "size_m": [
+    0.5,
+    0.38,
+    0.3
+   ],
+   "kind": "appliance"
+  },
+  "rice cooker": {
+   "canon": "prop:rice_cooker",
+   "size_m": [
+    0.28,
+    0.28,
+    0.25
+   ]
+  },
+  "pot": {
+   "canon": "prop:pot",
+   "size_m": [
+    0.25,
+    0.25,
+    0.15
+   ]
+  },
+  "saucepan": {
+   "canon": "prop:pot",
+   "size_m": [
+    0.2,
+    0.38,
+    0.12
+   ]
+  },
+  "frying pan": {
+   "canon": "prop:pan",
+   "size_m": [
+    0.28,
+    0.45,
+    0.08
+   ]
+  },
+  "cutting board": {
+   "canon": "prop:cutting_board",
+   "size_m": [
+    0.35,
+    0.25,
+    0.02
+   ]
+  },
+  "knife": {
+   "canon": "prop:cutlery",
+   "size_m": [
+    0.02,
+    0.22,
+    0.01
+   ]
+  },
+  "fork": {
+   "canon": "prop:cutlery",
+   "size_m": [
+    0.02,
+    0.2,
+    0.01
+   ]
+  },
+  "spoon": {
+   "canon": "prop:cutlery",
+   "size_m": [
+    0.04,
+    0.19,
+    0.01
+   ]
+  },
+  "jar": {
+   "canon": "prop:jar",
+   "size_m": [
+    0.1,
+    0.1,
+    0.15
+   ]
+  },
+  "can": {
+   "canon": "prop:can",
+   "size_m": [
+    0.07,
+    0.07,
+    0.12
+   ]
+  },
+  "pitcher": {
+   "canon": "prop:pitcher",
+   "size_m": [
+    0.15,
+    0.12,
+    0.22
+   ]
+  },
+  "dispenser": {
+   "canon": "prop:dispenser",
+   "size_m": [
+    0.08,
+    0.08,
+    0.18
+   ],
+   "kind": "appliance"
+  },
+  "toilet tissue": {
+   "canon": "prop:tissue",
+   "size_m": [
+    0.12,
+    0.12,
+    0.1
+   ]
+  },
+  "tissue box": {
+   "canon": "prop:tissue",
+   "size_m": [
+    0.23,
+    0.12,
+    0.09
+   ]
+  },
+  "vase": {
+   "canon": "prop:vase",
+   "size_m": [
+    0.12,
+    0.12,
+    0.3
+   ]
+  },
+  "flowerpot": {
+   "canon": "prop:plant_pot",
+   "size_m": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  },
+  "potted plant": {
+   "canon": "prop:plant_pot",
+   "size_m": [
+    0.3,
+    0.3,
+    0.5
+   ]
+  },
+  "candle": {
+   "canon": "prop:candle",
+   "size_m": [
+    0.07,
+    0.07,
+    0.12
+   ]
+  },
+  "alarm clock": {
+   "canon": "prop:clock",
+   "size_m": [
+    0.1,
+    0.06,
+    0.1
+   ]
+  },
+  "figurine": {
+   "canon": "prop:figurine",
+   "size_m": [
+    0.1,
+    0.1,
+    0.2
+   ]
+  },
+  "teddy bear": {
+   "canon": "prop:toy",
+   "size_m": [
+    0.25,
+    0.2,
+    0.35
+   ]
+  },
+  "toy": {
+   "canon": "prop:toy",
+   "size_m": [
+    0.2,
+    0.15,
+    0.15
+   ]
+  },
+  "ball": {
+   "canon": "prop:ball",
+   "size_m": [
+    0.22,
+    0.22,
+    0.22
+   ]
+  },
+  "globe": {
+   "canon": "prop:globe",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ]
+  },
+  "basket": {
+   "canon": "prop:basket",
+   "size_m": [
+    0.35,
+    0.25,
+    0.2
+   ]
+  },
+  "box": {
+   "canon": "prop:box",
+   "size_m": [
+    0.4,
+    0.3,
+    0.3
+   ]
+  },
+  "bucket": {
+   "canon": "prop:bucket",
+   "size_m": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "trash can": {
+   "canon": "prop:bin",
+   "size_m": [
+    0.3,
+    0.3,
+    0.45
+   ]
+  },
+  "backpack": {
+   "canon": "prop:bag",
+   "size_m": [
+    0.3,
+    0.2,
+    0.45
+   ]
+  },
+  "handbag": {
+   "canon": "prop:bag",
+   "size_m": [
+    0.3,
+    0.15,
+    0.25
+   ]
+  },
+  "briefcase": {
+   "canon": "prop:bag",
+   "size_m": [
+    0.42,
+    0.1,
+    0.32
+   ]
+  },
+  "suitcase": {
+   "canon": "prop:suitcase",
+   "size_m": [
+    0.45,
+    0.25,
+    0.6
+   ]
+  },
+  "umbrella": {
+   "canon": "prop:umbrella",
+   "size_m": [
+    0.1,
+    0.1,
+    0.6
+   ]
+  },
+  "shoe": {
+   "canon": "prop:shoe",
+   "size_m": [
+    0.1,
+    0.3,
+    0.1
+   ]
+  },
+  "helmet": {
+   "canon": "prop:helmet",
+   "size_m": [
+    0.25,
+    0.3,
+    0.2
+   ]
+  },
+  "eyeglasses": {
+   "canon": "prop:glasses",
+   "size_m": [
+    0.14,
+    0.15,
+    0.04
+   ]
+  },
+  "wallet": {
+   "canon": "prop:wallet",
+   "size_m": [
+    0.1,
+    0.12,
+    0.02
+   ]
+  },
+  "toothbrush": {
+   "canon": "prop:toothbrush",
+   "size_m": [
+    0.02,
+    0.19,
+    0.02
+   ]
+  },
+  "hair dryer": {
+   "canon": "prop:hair_dryer",
+   "size_m": [
+    0.08,
+    0.22,
+    0.2
+   ]
+  },
+  "flashlight": {
+   "canon": "prop:flashlight",
+   "size_m": [
+    0.04,
+    0.15,
+    0.04
+   ]
+  },
+  "hammer": {
+   "canon": "prop:tool",
+   "size_m": [
+    0.03,
+    0.3,
+    0.12
+   ]
+  },
+  "screwdriver": {
+   "canon": "prop:tool",
+   "size_m": [
+    0.03,
+    0.22,
+    0.03
+   ]
+  },
+  "wrench": {
+   "canon": "prop:tool",
+   "size_m": [
+    0.04,
+    0.25,
+    0.02
+   ]
+  },
+  "drill": {
+   "canon": "prop:tool",
+   "size_m": [
+    0.25,
+    0.08,
+    0.22
+   ]
+  },
+  "iron": {
+   "canon": "prop:iron",
+   "size_m": [
+    0.13,
+    0.28,
+    0.15
+   ]
+  },
+  "sewing machine": {
+   "canon": "prop:sewing_machine",
+   "size_m": [
+    0.4,
+    0.18,
+    0.3
+   ]
+  },
+  "fire extinguisher": {
+   "canon": "prop:fire_extinguisher",
+   "size_m": [
+    0.15,
+    0.15,
+    0.55
+   ]
+  },
+  "cooler": {
+   "canon": "prop:box",
+   "size_m": [
+    0.5,
+    0.35,
+    0.4
+   ]
+  },
+  "circulator fan": {
+   "canon": "prop:fan",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "kind": "appliance"
+  },
+  "standing fan": {
+   "canon": "prop:fan",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "kind": "appliance"
+  },
+  "desk fan": {
+   "canon": "prop:fan",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "kind": "appliance"
+  },
+  "pedestal fan": {
+   "canon": "prop:fan",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "kind": "appliance"
+  },
+  "computer monitor": {
+   "canon": "prop:monitor",
+   "size_m": [
+    0.6,
+    0.2,
+    0.4
+   ]
+  },
+  "monitor": {
+   "canon": "prop:monitor",
+   "size_m": [
+    0.6,
+    0.2,
+    0.4
+   ]
+  },
+  "monitor arm": {
+   "canon": "prop:monitor_arm",
+   "size_m": [
+    0.4,
+    0.4,
+    0.5
+   ]
+  },
+  "monitor stand": {
+   "canon": "prop:monitor_arm",
+   "size_m": [
+    0.4,
+    0.4,
+    0.5
+   ]
+  },
+  "water dispenser": {
+   "canon": "prop:water_dispenser",
+   "size_m": [
+    0.32,
+    0.35,
+    1.1
+   ],
+   "kind": "appliance"
+  },
+  "water cooler": {
+   "canon": "prop:water_dispenser",
+   "size_m": [
+    0.32,
+    0.35,
+    1.1
+   ],
+   "kind": "appliance"
+  },
+  "tower fan": {
+   "canon": "prop:tower_fan",
+   "size_m": [
+    0.2,
+    0.2,
+    1.0
+   ],
+   "kind": "appliance"
+  },
+  "electric fan": {
+   "canon": "prop:fan",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "kind": "appliance"
+  },
+  "computer tower": {
+   "canon": "prop:pc_tower",
+   "size_m": [
+    0.2,
+    0.45,
+    0.45
+   ],
+   "kind": "appliance"
+  },
+  "pc case": {
+   "canon": "prop:pc_tower",
+   "size_m": [
+    0.2,
+    0.45,
+    0.45
+   ],
+   "kind": "appliance"
+  },
+  "mini fridge": {
+   "canon": "prop:mini_fridge",
+   "size_m": [
+    0.48,
+    0.45,
+    0.5
+   ],
+   "kind": "appliance"
+  },
+  "air purifier": {
+   "canon": "prop:air_purifier",
+   "size_m": [
+    0.25,
+    0.25,
+    0.55
+   ],
+   "kind": "appliance"
+  }
+ }
+}
